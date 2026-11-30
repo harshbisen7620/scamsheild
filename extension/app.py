@@ -8,6 +8,8 @@ from openai import OpenAI
 app = FastAPI()
 
 # Allow CORS for Extension
+from fastapi.middleware.cors import CORSMiddleware
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
