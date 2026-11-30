@@ -16,16 +16,24 @@
     #historySection h4 { margin: 0 0 6px; font-size: 14px; }
     #historyList { padding-left: 18px; margin: 0; font-size: 12px; color: #444; }
     #historyList li { margin-bottom: 4px; word-break: break-word; }
+        #fileLabel { display:block; font-size:12px; margin:4px 0 8px; color:#444; }
+    #preview { display:none; max-width:100%; max-height:120px; margin-bottom:8px; border-radius:4px; }
+    #extractedBox { font-size:11px; color:#555; background:#f3f4f6; padding:6px; border-radius:4px; margin-bottom:8px; display:none; word-break:break-word; }
   </style>
 </head>
 <body>
   <h3>🛡️ ScamShield</h3>
   <textarea id="inputText" placeholder="Paste message here..."></textarea>
+    <label id="fileLabel">📷 Or upload a screenshot (PNG/JPG, max 4 MB):
+    <input type="file" id="imageInput" accept="image/png,image/jpeg,image/webp">
+  </label>
+  <img id="preview" alt="Screenshot preview">
   <button id="analyzeBtn">Analyze</button>
   <button id="scanTabBtn">🔍 Scan Current Tab</button>
 
   <div id="result">
     <div id="scoreDisplay" class="score"></div>
+        <div id="extractedBox"></div>
     <strong>Why suspicious:</strong>
     <ul id="reasonsList"></ul>
     <strong>What to do:</strong>
