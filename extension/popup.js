@@ -27,8 +27,21 @@ function saveScanToHistory(preview, data) {
     chrome.storage.local.set({ scanHistory: updated }, () => renderHistory(updated));
   });
 }
+function updateBadge(data) {
+  const score = Number(data.risk_score);
+  if (Number.isNaN(score)) return;
+
+  const color = score >= 60 ? "#d93025"      // High Risk: laal
+              : score >= 25 ? "#f9ab00"      // Suspicious: peela
+              : "#188038";                   // Likely Safe: hara
+
+  chrome.action.setBadgeText({ text: String(Math.round(score)) });
+  chrome.action.setBadgeBackgroundColor({ color });
+  chrome.action.setTitle({ title: `ScamShield: ${data.verdict} (${score}%)` });
+}
 
 function showResult(data) {
+  updateBadge(data); 
   const score = document.getElementById("scoreDisplay");
   score.innerText = `${data.verdict} (${data.risk_score}%)`;
   score.className = `score ${data.risk_score > 50 ? "high" : "safe"}`;
