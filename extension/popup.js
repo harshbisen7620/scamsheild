@@ -27,13 +27,14 @@ function saveScanToHistory(preview, data) {
     chrome.storage.local.set({ scanHistory: updated }, () => renderHistory(updated));
   });
 }
+
 function updateBadge(data) {
   const score = Number(data.risk_score);
   if (Number.isNaN(score)) return;
 
-  const color = score >= 60 ? "#d93025"      // High Risk: laal
-              : score >= 25 ? "#f9ab00"      // Suspicious: peela
-              : "#188038";                   // Likely Safe: hara
+  const color = score >= 60 ? "#d93025"
+              : score >= 25 ? "#f9ab00"
+              : "#188038";
 
   chrome.action.setBadgeText({ text: String(Math.round(score)) });
   chrome.action.setBadgeBackgroundColor({ color });
@@ -41,7 +42,8 @@ function updateBadge(data) {
 }
 
 function showResult(data) {
-  updateBadge(data); 
+  updateBadge(data);
+
   const score = document.getElementById("scoreDisplay");
   score.innerText = `${data.verdict} (${data.risk_score}%)`;
   score.className = `score ${data.risk_score > 50 ? "high" : "safe"}`;
@@ -115,7 +117,17 @@ document.addEventListener("DOMContentLoaded", () => {
   const imageInput = document.getElementById("imageInput");
   const preview = document.getElementById("preview");
 
+  // History load
   chrome.storage.local.get({ scanHistory: [] }, (res) => renderHistory(res.scanHistory));
+
+  // Right-click scan ka result dikhao
+  chrome.storage.local.get({ lastScan: null }, ({ lastScan }) => {
+    if (lastScan && Date.now() - lastScan.at < 10 * 60 * 1000) {
+      document.getElementById("inputText").value = lastScan.text;
+      showResult(lastScan.data);
+      chrome.storage.local.remove("lastScan");
+    }
+  });
 
   // Screenshot preview
   imageInput.addEventListener("change", () => {
